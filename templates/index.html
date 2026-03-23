@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Photo Gallery – Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <h1>Welcome to Photo Gallery</h1>
+  <p>Explore stunning images from around the world, organised by category.</p>
+</section>
+
+<!-- Category Cards -->
+<section class="category-grid">
+  {% set icons = {
+      "Nature":     "🌿",
+      "Technology": "💻",
+      "People":     "👥",
+      "Food":       "🍽️",
+      "Travel":     "✈️"
+  } %}
+
+  {% for cat in categories %}
+  <a href="/category/{{ cat | lower }}" class="category-card">
+    <div class="cat-icon">{{ icons.get(cat, "🖼️") }}</div>
+    <h2>{{ cat }}</h2>
+    <p>Browse {{ cat }} photos</p>
+  </a>
+  {% endfor %}
+</section>
+
+{% endblock %}

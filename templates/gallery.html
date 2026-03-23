@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category | capitalize }} – Photo Gallery{% endblock %}
+
+{% block content %}
+
+<div class="gallery-header">
+  <h1>{{ category | capitalize }}</h1>
+  <p>
+    {% if photos %}
+      Showing {{ photos | length }} photo{{ 's' if photos | length != 1 }} for
+      <em>{{ category }}</em>.
+    {% else %}
+      No photos found for <em>{{ category }}</em>. Try a different search.
+    {% endif %}
+  </p>
+</div>
+
+<!-- Category tab navigation (repeated here for easy switching) -->
+<div class="category-tabs">
+  {% for cat in categories %}
+    <a href="/category/{{ cat | lower }}"
+       class="tab {% if category | lower == cat | lower %}active{% endif %}">
+      {{ cat }}
+    </a>
+  {% endfor %}
+</div>
+
+<!-- Image Grid -->
+{% if photos %}
+<div class="gallery-grid">
+  {% for photo in photos %}
+  <div class="photo-card">
+    <!-- Click to open the photo on Unsplash in a new tab -->
+    <a href="{{ photo.links.html }}" target="_blank" rel="noopener">
+      <img
+        src="{{ photo.urls.small }}"
+        alt="{{ photo.alt_description or (category ~ ' photo') }}"
+        loading="lazy"
+      />
+      <div class="photo-overlay">
+        <span class="photographer">
+          📷 {{ photo.user.name }}
+        </span>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="no-results">
+  <p>😕 We couldn't find any images. Please check your API key or try again later.</p>
+  <a href="/" class="btn">Go back home</a>
+</div>
+{% endif %}
+
+{% endblock %}

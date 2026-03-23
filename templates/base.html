@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Photo Gallery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+
+  <!-- ── Top Navigation Bar ── -->
+  <header class="navbar">
+    <a href="/" class="brand">📷 Photo Gallery</a>
+
+    <nav class="nav-links">
+      {% for cat in categories %}
+        <a href="/category/{{ cat | lower }}"
+           class="nav-link {% if request.path == '/category/' ~ cat | lower %}active{% endif %}">
+          {{ cat }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <!-- Search form -->
+    <form class="search-form" action="/search" method="get">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search photos…"
+        value="{{ request.args.get('q', '') }}"
+        required
+      />
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+  </footer>
+
+</body>
+</html>
